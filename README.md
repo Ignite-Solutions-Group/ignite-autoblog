@@ -23,7 +23,7 @@ An Orchard Core module that automatically imports weekly blog posts from [MSP Ma
 
 ## Requirements
 
-- Orchard Core **4.0.0-preview-19227** (this exact build - see below)
+- Orchard Core **4.0.0-preview-19271** (this exact build - see below)
 - .NET 11
 - An active MSP Marketing Edge subscription and its licensed email address
 - The following Orchard Core features must be enabled:
@@ -36,6 +36,7 @@ An Orchard Core module that automatically imports weekly blog posts from [MSP Ma
 
 | Module version | Orchard Core | .NET runtime |
 |---|---|---|
+| 2.0.0-preview.2 | 4.0.0-preview-19271 (exact) | .NET 11 |
 | 2.0.0-preview.1 | 4.0.0-preview-19227 (exact) | .NET 11 |
 | 1.7.x | 3.0.1 | .NET 10 |
 | 1.6.6 | 2.2.1 | .NET 8 |
@@ -44,9 +45,9 @@ Each line keeps its own compatibility promise. The 2.x line is for Orchard Core 
 
 #### Orchard Core 4 is a preview
 
-Orchard Core 4 has not been released. Module 2.0.0-preview.1 is built and verified against one nightly build, `4.0.0-preview-19227`, and its package dependencies name that build exactly rather than "or later". A host on a different nightly gets a NuGet restore conflict instead of a module that loads against API it was never tested with. Moving to another Orchard Core 4 build means a new module prerelease.
+Orchard Core 4 has not been released. Module 2.0.0-preview.2 is built and verified against one nightly build, `4.0.0-preview-19271`, and its package dependencies name that build exactly rather than "or later". A host on a different nightly gets a NuGet restore conflict instead of a module that loads against API it was never tested with. Moving to another Orchard Core 4 build means a new module prerelease.
 
-That build is published only on Orchard Core's preview feed, so the host needs it as a package source next to nuget.org:
+That build and its translation packages are published only on Orchard Core's preview feed, so the host needs it as a package source next to nuget.org:
 
 ```xml
 <packageSources>
@@ -73,16 +74,16 @@ Building from source requires .NET SDK **11.0.100** or a later stable .NET 11 fe
 
 ### NuGet (recommended)
 
-For Orchard Core 4.0.0-preview-19227 / .NET 11, install the 2.0.0-preview.1 prerelease once it is available on NuGet:
+For Orchard Core 4.0.0-preview-19271 / .NET 11, install the 2.0.0-preview.2 prerelease once it is available on NuGet:
 
 ```shell
-dotnet add package IgniteSG.OrchardCore.MspMarketingEdge --version 2.0.0-preview.1
+dotnet add package IgniteSG.OrchardCore.MspMarketingEdge --version 2.0.0-preview.2
 ```
 
 Or via the Package Manager Console:
 
 ```powershell
-Install-Package IgniteSG.OrchardCore.MspMarketingEdge -Version 2.0.0-preview.1
+Install-Package IgniteSG.OrchardCore.MspMarketingEdge -Version 2.0.0-preview.2
 ```
 
 For an Orchard Core 3.0.1 / .NET 10 host, use the latest `1.7.x` version instead, and for an Orchard Core 2.2.1 / .NET 8 host use `1.6.6`.
@@ -199,6 +200,10 @@ dotnet run --project tests/VerifyEditorial -c Release -- --upgrade-from ./artifa
 The first run after a build can take several minutes to start on a workstation whose security policy inspects each newly built assembly as it loads; later runs start in seconds. The fixture waits on the site rather than on a fixed timeout, and `AUTOBLOG_FIXTURE_STARTUP_MINUTES` (default 30) changes how long it waits. Pull requests and releases run all of the above.
 
 ## Changelog
+
+### v2.0.0-preview.2
+- Targets Orchard Core 4.0.0-preview-19271, with exact Orchard Core package versions
+- No change to features, settings or stored data since 2.0.0-preview.1
 
 ### v2.0.0-preview.1
 - Targets Orchard Core 4.0.0-preview-19227 and .NET 11, with exact Orchard Core package versions
